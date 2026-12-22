@@ -1,1 +1,3 @@
 include LICENSE.md README.md API.md
+include orderedmultidict/py.typed
+recursive-include tests *.py

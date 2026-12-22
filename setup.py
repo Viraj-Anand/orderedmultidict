@@ -12,9 +12,8 @@
 
 import os
 import sys
-from os.path import dirname, join as pjoin
+from os.path import join as pjoin
 from setuptools import setup, find_packages, Command
-from setuptools.command.test import test as TestCommand
 
 
 meta = {}
@@ -43,33 +42,6 @@ class Publish(Command):
         sys.exit(rc)
 
 
-class RunTests(TestCommand):
-    """
-    Run the unit tests.
-
-    To test all supported Python versions (as specified in tox.ini) in
-    parallel, run
-
-      $ tox -p
-
-    By default, `python setup.py test` fails if tests/ isn't a Python
-    module (that is, if the tests/ directory doesn't contain an
-    __init__.py file). But the tests/ directory shouldn't contain an
-    __init__.py file and tests/ shouldn't be a Python module. See
-
-      http://doc.pytest.org/en/latest/goodpractices.html
-
-    Running the unit tests manually here enables `python setup.py test`
-    without tests/ being a Python module.
-    """
-    def run_tests(self):
-        from unittest import TestLoader, TextTestRunner
-        tests_dir = pjoin(dirname(__file__), 'tests')
-        suite = TestLoader().discover(tests_dir)
-        result = TextTestRunner().run(suite)
-        sys.exit(0 if result.wasSuccessful() else -1)
-
-
 long_description = ('''
 A multivalue dictionary is a dictionary that can store multiple values for the
 same key. An ordered multivalue dictionary is a multivalue dictionary that
@@ -82,10 +54,6 @@ Information and documentation at https://github.com/gruns/orderedmultidict.''')
 required = ['six>=1.8.0']
 if sys.version_info < (2, 7):
     required.append('ordereddict')
-
-tests_require = ['flake8']
-if sys.version_info[:2] < (2, 7):
-    tests_require += ['unittest2']
 
 setup(
     name=meta['__title__'],
@@ -119,8 +87,6 @@ setup(
     ],
     install_requires=required,
     cmdclass={
-        'test': RunTests,
         'publish': Publish,
     },
-    tests_require=tests_require,
 )
